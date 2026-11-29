@@ -1,0 +1,121 @@
+{
+ "project": "09",
+ "generated_at": "2026-11-28T23:57:30+00:00",
+ "mode": "quick",
+ "python": "3.14.2",
+ "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "params": {
+  "upstreams": 2,
+  "tools_each": 10,
+  "tool_delay_ms": 5,
+  "fail_rate": 0.1,
+  "protocol": "2025-11-25",
+  "mcp_sdk": "1.25.0"
+ },
+ "headline": {
+  "gateway_p95_ms@10": 0.102,
+  "upstream_p95_ms@10": 13.661,
+  "calls_per_s@10": 1163
+ },
+ "targets": [
+  {
+   "name": "p95 gateway-only overhead < 20 ms at 10 concurrent clients (provisional)",
+   "target": "< 20 ms",
+   "actual": "0.102 ms",
+   "met": true
+  },
+  {
+   "name": "100% denial of negative auth fixtures",
+   "target": "50/50",
+   "actual": "50/50",
+   "met": true
+  },
+  {
+   "name": "audit covers every invocation",
+   "target": "1.0",
+   "actual": "1.0",
+   "met": true
+  }
+ ],
+ "rows": [
+  {
+   "registry": "warm",
+   "clients": 1,
+   "calls": 20,
+   "seconds": 0.147,
+   "calls_per_s": 136,
+   "gateway_p50_ms": 0.076,
+   "gateway_p95_ms": 0.117,
+   "upstream_p50_ms": 7.11,
+   "upstream_p95_ms": 10.587,
+   "tool_errors": 2,
+   "unavailable": 0,
+   "cache_hit_rate": 1.0
+  },
+  {
+   "registry": "warm",
+   "clients": 10,
+   "calls": 200,
+   "seconds": 0.172,
+   "calls_per_s": 1163,
+   "gateway_p50_ms": 0.053,
+   "gateway_p95_ms": 0.102,
+   "upstream_p50_ms": 7.61,
+   "upstream_p95_ms": 13.661,
+   "tool_errors": 15,
+   "unavailable": 0,
+   "cache_hit_rate": 1.0
+  },
+  {
+   "registry": "warm",
+   "clients": 50,
+   "calls": 1000,
+   "seconds": 0.556,
+   "calls_per_s": 1799,
+   "gateway_p50_ms": 0.05,
+   "gateway_p95_ms": 0.071,
+   "upstream_p50_ms": 25.717,
+   "upstream_p95_ms": 58.241,
+   "tool_errors": 110,
+   "unavailable": 0,
+   "cache_hit_rate": 1.0
+  },
+  {
+   "registry": "cold (refresh per call)",
+   "clients": 1,
+   "calls": 20,
+   "seconds": 0.41,
+   "calls_per_s": 49,
+   "gateway_p50_ms": 12.931,
+   "gateway_p95_ms": 15.399,
+   "upstream_p50_ms": 7.055,
+   "upstream_p95_ms": 7.712,
+   "tool_errors": 2,
+   "unavailable": 0,
+   "cache_hit_rate": 0.0
+  },
+  {
+   "registry": "cold (refresh per call)",
+   "clients": 10,
+   "calls": 200,
+   "seconds": 1.902,
+   "calls_per_s": 105,
+   "gateway_p50_ms": 76.21,
+   "gateway_p95_ms": 93.842,
+   "upstream_p50_ms": 17.189,
+   "upstream_p95_ms": 21.872,
+   "tool_errors": 15,
+   "unavailable": 0,
+   "cache_hit_rate": 0.0
+  }
+ ],
+ "startup_s": 0.547,
+ "negative_auth_denied": 50,
+ "negative_auth_total": 50,
+ "audit_completeness": 1.0,
+ "circuits": {
+  "alpha": "closed",
+  "beta": "closed"
+ },
+ "runtime_s": 5.19
+}

@@ -1,0 +1,154 @@
+{
+  "id": "09",
+  "name": "Mini MCP Gateway",
+  "tagline": "Curated MCP tool gateway over the official SDK: namespaced discovery, signed identity, tenant policy, limits, approvals, circuit breakers, audit",
+  "track": "ai",
+  "track_order": 5,
+  "stack": "Python 3.11+ · asyncio · mcp SDK 1.25 (protocol 2025-11-25) · PyJWT · jsonschema",
+  "language": "python",
+  "loc_budget": 950,
+  "src": [
+    "src/mcpgw"
+  ],
+  "prd": "claudeprojects/09_mini_mcp_gateway.pdf",
+  "commands": {
+    "test": [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "demo": [
+      "{python}",
+      "-m",
+      "mcpgw",
+      "demo"
+    ],
+    "bench": [
+      "{python}",
+      "benchmarks/bench.py",
+      "--quick"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "FR-01",
+      "priority": "P0",
+      "title": "Two trusted stdio upstreams via official SDK; pinned protocol revision; handle disconnect/init failure",
+      "tests": [
+        "T01",
+        "T04"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "priority": "P0",
+      "title": "Discover tools with pagination, namespace aliases, validate + cache descriptors, one downstream session",
+      "tests": [
+        "T01",
+        "T03"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "priority": "P0",
+      "title": "Signed tokens (issuer/audience/expiry/scopes); filter discovery and invocation by identity + tenant",
+      "tests": [
+        "T02"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "priority": "P0",
+      "title": "Route authorized calls; schema/size/deadline/concurrency limits; structured errors; audit events",
+      "tests": [
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "priority": "P1",
+      "title": "Per-tool approval for side effects; cache refresh/TTL; per-upstream circuit breaker",
+      "tests": [
+        "T05",
+        "T04"
+      ]
+    }
+  ],
+  "tests": {
+    "T01": "Two upstreams expose the same tool name: unique aliases, pagination, correct routing, pinned protocol",
+    "T02": "Tenant A cannot list/call tenant B tools; forged/expired/wrong-audience tokens rejected; hidden alias denied before execution",
+    "T03": "Schema violation, oversized/too-deep args, oversized and malformed results, unknown/hidden tools; correlated sanitized audit",
+    "T04": "Slow tool timeout with bounded read retry, upstream crash, circuit open + half-open probe recovery, permits returned",
+    "T05": "Approval bound to principal/tool/args digest, single use, no self-approval; side-effect timeout -> unknown outcome, no retry"
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Two fixture servers and downstream discovery/routing",
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Signed identity, scopes, namespace filtering, schema validation and audit",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Timeouts/circuit breaker, approval fixture, adversarial tests and benchmark",
+      "requirements": [
+        "FR-05"
+      ]
+    }
+  ],
+  "demo_script": [
+    "python -m mcpgw demo",
+    "List tools as two tenants (namespaced, curated, paginated discovery)",
+    "Call a permitted lookup; deny hidden/cross-tenant direct calls",
+    "Approval flow for a side-effecting refund (digest-bound, single use)",
+    "Crash a provider: other upstream keeps serving, reconnect on next call; HTTP transport with forged token -> 401; audit"
+  ],
+  "interview": [
+    {
+      "q": "What does MCP standardize?",
+      "a": "How clients discover and call tools (and other capabilities) from providers over JSON-RPC. The runtime/gateway still owns authorization and execution policy."
+    },
+    {
+      "q": "Why filter both discovery and invocation?",
+      "a": "Hiding a tool from tools/list is not security - a client can guess a name. Invocation must independently enforce authorization (and return the same error as for unknown tools)."
+    },
+    {
+      "q": "What is the confused-deputy risk?",
+      "a": "A gateway with broad upstream credentials acting on behalf of a less-privileged caller. Bind actions to the validated identity, scope and tenant and do not forward client tokens indiscriminately."
+    },
+    {
+      "q": "How do you handle upstream failures?",
+      "a": "Deadlines, bounded retries only for read-only calls, circuit breakers with half-open probes, and explicit unknown-outcome results for ambiguous side effects."
+    },
+    {
+      "q": "What would production need?",
+      "a": "A real OAuth/OIDC resource server, secrets vault for upstream credentials, Streamable HTTP, private networking, multi-instance registry and tested client/protocol compatibility."
+    }
+  ],
+  "integrations": [
+    "05 Agent Runtime tool adapter (enforce at both boundaries)"
+  ],
+  "limitations": [
+    "Tools only (no prompts/resources/sampling)",
+    "Local HS256 fixture tokens, not an OAuth server",
+    "HTTP transport is a minimal loopback JSON-RPC endpoint, not Streamable HTTP"
+  ],
+  "problem": "Enterprise agents need one place to discover, authorize and audit tools across many providers. This Model Context Protocol gateway, built on the official MCP SDK, exposes a curated namespaced tool set behind signed identities and tenant policies.",
+  "highlights": [
+    "Hidden and cross-tenant tools return exactly the same error as non-existent ones, so tool names cannot be probed.",
+    "Approvals bind principal + tenant + tool + argument digest and are single-use; changing one argument after approval is denied.",
+    "Gateway overhead was 0.07 ms p95 at 10 concurrent clients, and 50/50 negative-auth calls were denied and audited."
+  ]
+}

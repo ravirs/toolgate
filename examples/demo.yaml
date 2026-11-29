@@ -1,0 +1,29 @@
+# Mini MCP Gateway demo configuration (trusted operator file; executables are a static allowlist).
+config_version: "2026-11-28.1"
+limits: {max_concurrency: 32, max_arg_bytes: 16384, max_depth: 10, max_output_bytes: 65536, cache_ttl_s: 60}
+circuit: {failure_threshold: 3, open_seconds: 2}
+approval: {required_for: [write], ttl_s: 300}
+upstreams:
+  - id: alpha
+    command: fixture          # -> python fixtures/upstream.py --profile alpha
+    args: ["--page-size", "2"]
+    timeout_s: 1.0
+    max_concurrency: 8
+    tools:                    # curated: only these upstream tools are ever exposed (admin_dump is not)
+      lookup:      {scope: crm.read, side_effect: read}
+      list_orders: {scope: crm.read, side_effect: read}
+      refund:      {scope: payments.write, side_effect: write}
+      slow_report: {scope: crm.read, side_effect: read}
+      crash:       {scope: ops.fault, side_effect: write}
+  - id: beta
+    command: fixture
+    args: ["--page-size", "2"]
+    timeout_s: 1.0
+    tools:
+      lookup:     {scope: inventory.read, side_effect: read}
+      restock:    {scope: inventory.write, side_effect: write}
+      big_output: {scope: inventory.read, side_effect: read}
+      malformed:  {scope: inventory.read, side_effect: read}
+tenants:
+  acme:   [alpha.lookup, alpha.list_orders, alpha.refund, alpha.slow_report, alpha.crash, beta.lookup, beta.big_output, beta.malformed]
+  globex: [beta.lookup, beta.restock]
