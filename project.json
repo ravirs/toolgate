@@ -150,5 +150,10 @@
     "Hidden and cross-tenant tools return exactly the same error as non-existent ones, so tool names cannot be probed.",
     "Approvals bind principal + tenant + tool + argument digest and are single-use; changing one argument after approval is denied.",
     "Gateway overhead was 0.07 ms p95 at 10 concurrent clients, and 50/50 negative-auth calls were denied and audited."
-  ]
+  ],
+  "brand": "Toolgate",
+  "slug": "toolgate",
+  "description": "Model Context Protocol gateway: curated tools, signed identity, tenant policy, approvals, audit",
+  "repo": "https://github.com/ravirs/toolgate",
+  "page": "https://ravirs.github.io/toolgate/"
 }
