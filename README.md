@@ -13,7 +13,7 @@ Enterprise agents need one place to discover, authorize and audit tools across m
 - Approvals bind principal + tenant + tool + argument digest and are single-use; changing one argument after approval is denied.
 - Gateway overhead was 0.07 ms p95 at 10 concurrent clients, and 50/50 negative-auth calls were denied and audited.
 
-Project page: https://ravirs.github.io/toolgate/ · by [Ravindra Sawant](https://www.linkedin.com/in/ravindra-sawant-7164193/)
+Project page: https://ravirs.github.io/toolgate/ · by [Ravindra Sawant](https://www.linkedin.com/in/ravindra-sawant-7164193/) · [all my work](https://ravirs.github.io/)
 <!-- standalone:end -->
 
 ## Overview
@@ -61,6 +61,8 @@ See [docs/architecture.md](docs/architecture.md).
 | Storage & data systems | [Strata](https://github.com/ravirs/strata) · [Tidelog](https://github.com/ravirs/tidelog) · [Floe](https://github.com/ravirs/floe) · [Flint](https://github.com/ravirs/flint) · [Watermark](https://github.com/ravirs/watermark) · [Warden](https://github.com/ravirs/warden) · [SnapshotDB](https://github.com/ravirs/snapshotdb) |
 | AI infrastructure | [Nearline](https://github.com/ravirs/nearline) · [KVPager](https://github.com/ravirs/kvpager) · [Batchwise](https://github.com/ravirs/batchwise) · [Steadyhand](https://github.com/ravirs/steadyhand) |
 | Distributed systems | [Quorum](https://github.com/ravirs/quorum) · [Tandem](https://github.com/ravirs/tandem) · [Burrow](https://github.com/ravirs/burrow) |
+
+Everything else I build (iOS apps, ML/AI tools): **https://ravirs.github.io/**
 
 *Built with [Claude Code](https://claude.com/claude-code) as an AI pair programmer from a written spec, then reviewed and verified with the acceptance tests and benchmarks above.*
 <!-- series:end -->
